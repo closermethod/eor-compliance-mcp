@@ -1,8 +1,8 @@
-# EOR Compliance MCP — Global Hiring for AI Agents
+# EOR Compliance MCP. Global Hiring for AI Agents
 
 **Employer-of-Record (EOR) and global hiring compliance frameworks for AI agents across 12 countries.**
 
-By [Elisabeth Hitz](https://www.elisabethhitz.com) — 10+ years B2B enterprise sales experience including global EOR/payroll vertical. Five consecutive years overshooting quota.
+By [Elisabeth Hitz](https://www.elisabethhitz.com), 10+ years B2B enterprise sales experience including global EOR/payroll vertical. Five consecutive years overshooting quota.
 
 > **Disclaimer.** Reference frameworks for AI agent guidance. Not legal, tax, or HR advice. Always validate with qualified counsel and licensed EOR providers before customer deployment.
 
@@ -16,11 +16,11 @@ This MCP gives the agent callable global hiring intelligence across 12 high-prio
 
 ## Tools (5)
 
-1. `get_country_eor_brief` — entity / contractor / employment options per country
-2. `get_misclassification_risk_score` — country-specific contractor-vs-employee risk
-3. `get_minimum_statutory_benefits` — paid leave, sick leave, parental, severance per country
-4. `validate_termination_requirements` — notice periods, cause requirements, severance
-5. `get_payroll_tax_brief` — employer + employee burden, contribution caps, filing cadence
+1. `get_country_eor_brief`, entity / contractor / employment options per country
+2. `get_misclassification_risk_score`, country-specific contractor-vs-employee risk
+3. `get_minimum_statutory_benefits`, paid leave, sick leave, parental, severance per country
+4. `validate_termination_requirements`, notice periods, cause requirements, severance
+5. `get_payroll_tax_brief`, employer + employee burden, contribution caps, filing cadence
 
 ## Coverage (12 countries)
 
@@ -47,7 +47,7 @@ MIT.
 
 ## Author
 
-Elisabeth Hitz — Swiss-American B2B sales executive based in Barcelona. 10+ years closing enterprise deals across ad-tech, SaaS, media, advertising, and global hiring. Building MCP infrastructure for AI sales agents.
+Elisabeth Hitz. Swiss-American B2B sales executive based in Barcelona. 10+ years closing enterprise deals across ad-tech, SaaS, media, advertising, and global hiring. Building MCP infrastructure for AI sales agents.
 
 - [elisabethhitz.com](https://www.elisabethhitz.com)
 - [LinkedIn](https://www.linkedin.com/in/elisabethhitz)
