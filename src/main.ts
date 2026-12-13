@@ -1,6 +1,6 @@
 /**
  * EOR Compliance MCP Server v1.0
- * By Elisabeth Hitz — 3+ years selling EOR solutions at Deel ($12B), Multiplier across EMEA
+ * By Elisabeth Hitz, 3+ years selling EOR solutions at Deel ($12B), Multiplier across EMEA
  *
  * 8 tools for AI agents handling Employer-of-Record and global hiring conversations.
  */
@@ -46,7 +46,7 @@ const COUNTRY_BRIEFS: Record<string, CountryBrief> = {
       "Employment contract within 2 months"
     ],
     common_pitfalls: [
-      "IR35 misclassification — contractor/employee distinction is heavily enforced",
+      "IR35 misclassification, contractor/employee distinction is heavily enforced",
       "Forgetting workplace pension can trigger HMRC penalties up to £10K",
       "P45/P60 documentation must be issued correctly",
       "Sponsor licence required to hire non-UK nationals (took on extra weight post-Brexit)"
@@ -69,12 +69,12 @@ const COUNTRY_BRIEFS: Record<string, CountryBrief> = {
     payroll_complexity: "Medium",
     must_haves: [
       "PAYE/PRSI registration with Revenue",
-      "Pension scheme — mandatory auto-enrolment rolling out from 2026",
+      "Pension scheme, mandatory auto-enrolment rolling out from 2026",
       "Written contract within 5 days of start (key terms)",
       "PRSI contributions"
     ],
     common_pitfalls: [
-      "Auto-enrolment pension just launched — many employers underprepared",
+      "Auto-enrolment pension just launched, many employers underprepared",
       "EU GDPR + DPC scrutiny on HR data",
       "Bogus self-employment cases pursued by Revenue and WRC"
     ],
@@ -102,8 +102,8 @@ const COUNTRY_BRIEFS: Record<string, CountryBrief> = {
       "Time tracking law compliance (Real Decreto-ley 8/2019)"
     ],
     common_pitfalls: [
-      "Convenios vary by industry AND region — wrong one applied = backpay liability",
-      "Falsos autónomos (false self-employed) cases — Inspección de Trabajo aggressive",
+      "Convenios vary by industry AND region, wrong one applied = backpay liability",
+      "Falsos autónomos (false self-employed) cases. Inspección de Trabajo aggressive",
       "Termination is expensive: 33-45 days/year worked",
       "Igualdad (equality) plans required for cos with 50+ employees"
     ],
@@ -127,12 +127,12 @@ const COUNTRY_BRIEFS: Record<string, CountryBrief> = {
       "Steuernummer (tax number) and Sozialversicherung registration",
       "Health insurance (statutory or private), pension, unemployment, long-term care insurance",
       "Works council (Betriebsrat) consultation rights at 5+ employees",
-      "Detailed Arbeitsvertrag (employment contract) — must specify protective terms",
+      "Detailed Arbeitsvertrag (employment contract), must specify protective terms",
       "Datenschutzbeauftragter (DPO) at 20+ employees handling personal data"
     ],
     common_pitfalls: [
-      "Scheinselbständigkeit (false self-employment) — multi-criteria test, fines up to €500K and back-payments",
-      "AÜG licensing for staffing — without it, hires can be challenged",
+      "Scheinselbständigkeit (false self-employment), multi-criteria test, fines up to €500K and back-payments",
+      "AÜG licensing for staffing, without it, hires can be challenged",
       "Termination requires Sozialauswahl (social selection) for cos with 10+ employees",
       "Probezeit (probation) max 6 months, after that termination protection kicks in"
     ],
@@ -161,12 +161,12 @@ const COUNTRY_BRIEFS: Record<string, CountryBrief> = {
       "Document Unique d'Évaluation des Risques (workplace risk assessment)"
     ],
     common_pitfalls: [
-      "Travail dissimulé (concealed work / contractor misclassification) — 3 yrs prison + heavy fines possible",
+      "Travail dissimulé (concealed work / contractor misclassification), 3 yrs prison + heavy fines possible",
       "35-hour week + RTT compliance",
-      "Termination process is procedural — wrong steps invalidate it entirely",
+      "Termination process is procedural, wrong steps invalidate it entirely",
       "CDD strict justification or auto-converts to CDI"
     ],
-    tax_burden_employer: "~42-45% (highest in EU — unemployment, pension, family allowance, training)",
+    tax_burden_employer: "~42-45% (highest in EU, unemployment, pension, family allowance, training)",
     notable_employee_protections: [
       "Termination procedure required: written notice, hearing, justification",
       "30 days vacation + 11 public holidays + RTT",
@@ -190,7 +190,7 @@ const COUNTRY_BRIEFS: Record<string, CountryBrief> = {
       "30% ruling for international hires (tax-advantaged)"
     ],
     common_pitfalls: [
-      "Wet DBA — false self-employment law; ZZP/contractor relationships scrutinized",
+      "Wet DBA, false self-employment law; ZZP/contractor relationships scrutinized",
       "Transition payment (transitievergoeding) on dismissal: 1/3 month salary per year",
       "Industry CAOs (collective agreements) often mandatory by sector"
     ],
@@ -212,14 +212,14 @@ const COUNTRY_BRIEFS: Record<string, CountryBrief> = {
     payroll_complexity: "High",
     must_haves: [
       "Country-specific tax/social security registration (e.g. Skatteverket in Sweden)",
-      "Union/collective agreement compliance — most workplaces are covered",
+      "Union/collective agreement compliance, most workplaces are covered",
       "Pension contributions (e.g. ITP in Sweden ~31.5%)",
       "5+ weeks vacation standard"
     ],
     common_pitfalls: [
-      "Treating all 4 countries as one — they have separate systems",
-      "Skipping union dialogue (kollektivavtal) — major reputational issue",
-      "Norway is non-EU/EEA member — different rules"
+      "Treating all 4 countries as one, they have separate systems",
+      "Skipping union dialogue (kollektivavtal), major reputational issue",
+      "Norway is non-EU/EEA member, different rules"
     ],
     tax_burden_employer: "Sweden ~31.4% (social fee), Denmark lower (~0.5% but higher individual taxes), Norway ~14.1%, Finland ~22%",
     notable_employee_protections: [
@@ -232,7 +232,7 @@ const COUNTRY_BRIEFS: Record<string, CountryBrief> = {
   mexico: {
     market: "Mexico",
     flag: "🇲🇽",
-    legal_framework: "Ley Federal del Trabajo (LFT). 2021 reform restricted outsourcing — now must use REPSE-registered providers.",
+    legal_framework: "Ley Federal del Trabajo (LFT). 2021 reform restricted outsourcing, now must use REPSE-registered providers.",
     typical_eor_markup: "12-18%",
     entity_setup_cost_usd: "$8K-25K (S de RL + IMSS, INFONAVIT, SAT registration)",
     entity_setup_time: "6-12 weeks",
@@ -329,13 +329,13 @@ const COUNTRY_BRIEFS: Record<string, CountryBrief> = {
       "Mandatory medical checkup annually"
     ],
     common_pitfalls: [
-      "Termination is extremely difficult — courts almost always side with employee",
+      "Termination is extremely difficult, courts almost always side with employee",
       "PIPs and resign-by-mutual-agreement is common workaround",
       "Outsourcing to gyōmu itaku (contractor) heavily scrutinized for ' disguised employment'"
     ],
     tax_burden_employer: "~15-16% (split with employee; pension, health, unemployment, accident)",
     notable_employee_protections: [
-      "Termination requires \"objectively reasonable grounds\" — practically impossible without cause",
+      "Termination requires \"objectively reasonable grounds\", practically impossible without cause",
       "Bonus expectations baked into compensation expectations",
       "Strict overtime rules (45 hr/mo max overtime ordinarily)"
     ]
@@ -385,7 +385,7 @@ const MISCLASSIFICATION_RISK: Record<string, {
 }> = {
   uk: {
     risk_level: "High",
-    legal_test: "IR35 status determination — Mutuality of Obligation, Personal Service, Control. Plus CEST tool from HMRC.",
+    legal_test: "IR35 status determination. Mutuality of Obligation, Personal Service, Control. Plus CEST tool from HMRC.",
     enforcement_authority: "HMRC + Employment Tribunal",
     typical_penalty: "Backpay of taxes + NI + interest + 0-100% penalty",
     retroactive_liability: "Up to 4 years (6 if deliberate)",
@@ -402,7 +402,7 @@ const MISCLASSIFICATION_RISK: Record<string, {
   },
   germany: {
     risk_level: "Critical",
-    legal_test: "Scheinselbständigkeit / Statusfeststellungsverfahren — multi-factor test by Deutsche Rentenversicherung. Personal dependence, no entrepreneurial risk, integration into client.",
+    legal_test: "Scheinselbständigkeit / Statusfeststellungsverfahren, multi-factor test by Deutsche Rentenversicherung. Personal dependence, no entrepreneurial risk, integration into client.",
     enforcement_authority: "Deutsche Rentenversicherung Bund + tax office + Hauptzollamt",
     typical_penalty: "Up to 4 yrs back social security (employer + employee shares) + interest + criminal liability for principal",
     retroactive_liability: "Up to 4 years (30 yrs in fraud cases)",
@@ -429,7 +429,7 @@ const MISCLASSIFICATION_RISK: Record<string, {
       "Deliveroo France criminal conviction"
     ],
     red_flags: [
-      "Subordination — fixed hours, set tasks, no autonomy",
+      "Subordination, fixed hours, set tasks, no autonomy",
       "Long-term single-client relationship",
       "Use of client tools, branding, email"
     ],
@@ -507,7 +507,7 @@ const MISCLASSIFICATION_RISK: Record<string, {
   india: { risk_level: "Medium", legal_test: "Industrial Disputes Act 'workman' definition + control & integration tests", enforcement_authority: "Labor Department + EPFO + GST", typical_penalty: "Backpay EPF + ESI + gratuity + interest", retroactive_liability: "3-5 years", recent_enforcement_examples: ["Multiple IT consultancy reclassifications under EPFO"], red_flags: ["Long-term consultant on payroll-like arrangement"], safer_path: "EOR or true freelancer with multiple clients" },
   japan: { risk_level: "Medium-High", legal_test: "Disguised employment (gisō ukeoi) test by Labor Standards Inspection Office", enforcement_authority: "Ministry of Health, Labor, and Welfare", typical_penalty: "Backpay social insurance + reputational damage", retroactive_liability: "5 years", recent_enforcement_examples: ["Several gyōmu itaku contracts reclassified"], red_flags: ["Long-term contractor in subordinate relationship"], safer_path: "EOR or true independent" },
   singapore: { risk_level: "Low-Medium", legal_test: "MOM/IRAS examines control, financial dependence, personal service", enforcement_authority: "MOM + IRAS + CPF Board", typical_penalty: "Backpay CPF + tax + fines", retroactive_liability: "5 years", recent_enforcement_examples: ["Several tech contractor reclassifications 2023-25"], red_flags: ["Single-client long-term arrangement"], safer_path: "EOR or properly structured contractor" },
-  nordics: { risk_level: "High", legal_test: "Each country has own test — generally personal subordination, exclusivity, integration. Strong union involvement.", enforcement_authority: "Skatteverket (SE), Skatteetaten (NO), etc.", typical_penalty: "Backpay social fees + tax + arbetsgivaravgift + penalties", retroactive_liability: "Up to 6 years (varies)", recent_enforcement_examples: ["Foodora couriers Sweden/Norway reclassifications"], red_flags: ["Long-term single client", "No real entrepreneurial risk"], safer_path: "EOR with kollektivavtal compliance" }
+  nordics: { risk_level: "High", legal_test: "Each country has own test, generally personal subordination, exclusivity, integration. Strong union involvement.", enforcement_authority: "Skatteverket (SE), Skatteetaten (NO), etc.", typical_penalty: "Backpay social fees + tax + arbetsgivaravgift + penalties", retroactive_liability: "Up to 6 years (varies)", recent_enforcement_examples: ["Foodora couriers Sweden/Norway reclassifications"], red_flags: ["Long-term single client", "No real entrepreneurial risk"], safer_path: "EOR with kollektivavtal compliance" }
 };
 
 // =====================================================
@@ -528,11 +528,11 @@ function calcEorVsEntity(country: string, headcount: number, salaryUsd: number, 
   }
   const useFlatFee = feeGiven;
 
-  // Parse markup percentage range — take midpoint
+  // Parse markup percentage range, take midpoint
   const markupMatch = brief.typical_eor_markup.match(/(\d+)-(\d+)/);
   const markupPct = markupMatch ? (parseInt(markupMatch[1]) + parseInt(markupMatch[2])) / 200 : 0.13;
 
-  // Parse entity setup cost — take midpoint
+  // Parse entity setup cost, take midpoint
   const setupMatch = brief.entity_setup_cost_usd.match(/\$([0-9KkMm,]+)-([0-9KkMm,]+)/);
   const parseAmount = (s: string) => {
     const num = parseFloat(s.replace(/[Kk,]/g, ""));
@@ -557,10 +557,10 @@ function calcEorVsEntity(country: string, headcount: number, salaryUsd: number, 
     ? `EOR, on the fee you were quoted: about ${fmt(eor3Year)} over three years against about ${fmt(entity3Year)} for your own entity (setup plus a fixed ${fmt(entityAnnualOngoing)} a year of running costs).`
     : `Entity, on the fee you were quoted: EOR comes to about ${fmt(eor3Year)} over three years against about ${fmt(entity3Year)} for your own entity (setup plus a fixed ${fmt(entityAnnualOngoing)} a year of running costs). The entity figure does not grow with headcount in this estimate, so check it against a local quote before deciding.`;
   const recommendation = useFlatFee ? feeRecommendation : headcount < breakeven
-    ? `EOR — at ${headcount} employees you're below the typical break-even of ~${breakeven} for ${brief.market}. Entity setup costs (~$${entitySetupMid.toLocaleString()}) and ongoing complexity outweigh the markup savings.`
+    ? `EOR, at ${headcount} employees you're below the typical break-even of ~${breakeven} for ${brief.market}. Entity setup costs (~$${entitySetupMid.toLocaleString()}) and ongoing complexity outweigh the markup savings.`
     : headcount === breakeven
-      ? `Borderline — at exactly ${breakeven} employees you're at the typical break-even. Stay on EOR if growth is uncertain. Switch to entity if you're committed to scaling 2x+ in the country.`
-      : `Entity — at ${headcount} employees you're above the typical break-even of ~${breakeven}. Long-term, an entity is more cost-effective. EOR remains useful for the transition period (~3-6 mo).`;
+      ? `Borderline, at exactly ${breakeven} employees you're at the typical break-even. Stay on EOR if growth is uncertain. Switch to entity if you're committed to scaling 2x+ in the country.`
+      : `Entity, at ${headcount} employees you're above the typical break-even of ~${breakeven}. Long-term, an entity is more cost-effective. EOR remains useful for the transition period (~3-6 mo).`;
 
   return {
     country: brief.market,
@@ -600,86 +600,86 @@ const EOR_OBJECTION_HANDLERS: Record<string, any> = {
   use_contractors_instead: {
     objection: "We'll just hire as contractors instead of EOR",
     psychology: "Optimizing for cost without seeing misclassification risk",
-    response: `That's a common path — the catch is misclassification risk. In Germany, France, Spain, Mexico, and Brazil, if a contractor is found to function as an employee (continuous work, exclusivity, subordination), the back-payment of social contributions, fines, and retroactive employee rights can be 5-10x what you saved.
+    response: `That's a common path, the catch is misclassification risk. In Germany, France, Spain, Mexico, and Brazil, if a contractor is found to function as an employee (continuous work, exclusivity, subordination), the back-payment of social contributions, fines, and retroactive employee rights can be 5-10x what you saved.
 
 EOR removes that risk entirely. Worth a quick look at your specific exposure?`,
     high_risk_countries: ["germany", "france", "spain", "mexico", "brazil"],
     medium_risk_countries: ["uk", "netherlands", "japan", "nordics"],
     follow_up: "Offer free 15-min misclassification risk audit specific to their target country",
-    mistake_to_avoid: "Don't fearmonger — name actual mechanisms (Scheinselbständigkeit in DE, falso autónomo in ES, vínculo empregatício in BR)"
+    mistake_to_avoid: "Don't fearmonger, name actual mechanisms (Scheinselbständigkeit in DE, falso autónomo in ES, vínculo empregatício in BR)"
   },
   not_ready_to_commit: {
     objection: "We're not ready to commit to a permanent hire in [country]",
     psychology: "Fear of getting stuck",
-    response: `That's actually exactly when EOR is most useful. EOR lets you hire someone in [country] without a legal entity, AND you can terminate the arrangement with much lower risk than direct hire — typically 30-60 day notice depending on country.
+    response: `That's actually exactly when EOR is most useful. EOR lets you hire someone in [country] without a legal entity, AND you can terminate the arrangement with much lower risk than direct hire, typically 30-60 day notice depending on country.
 
 It's literally designed for the 'we want to test this market' situation. What's your timeline for getting this person started?`,
     follow_up: "Frame as 'low-commitment trial' rather than 'first step to bigger commitment'",
-    mistake_to_avoid: "Don't push toward permanence — embrace the trial framing"
+    mistake_to_avoid: "Don't push toward permanence, embrace the trial framing"
   },
   too_expensive: {
     objection: "EOR markup is too expensive vs direct hire",
-    psychology: "Comparing apples to oranges — direct hire excludes setup costs",
+    psychology: "Comparing apples to oranges, direct hire excludes setup costs",
     response: `Fair to ask. Quick math: setting up a legal entity in [country] typically costs $8K-50K upfront (lawyers, accountants, registration), takes 4-12 weeks, plus ongoing compliance ($1-3K/mo).
 
 EOR gets you compliant in 7-14 days for typically 10-15% markup. For 1-3 hires per country, EOR is dramatically cheaper. Break-even vs entity is usually 5-15 employees.
 
 How many hires are you planning in [country] over the next 12 months?`,
     follow_up: "Use their headcount projection to do live ROI math (use get_eor_vs_entity_calc)",
-    mistake_to_avoid: "Don't argue percentage markup — argue total cost of ownership"
+    mistake_to_avoid: "Don't argue percentage markup, argue total cost of ownership"
   },
   we_have_entity: {
     objection: "We already have a legal entity in [country], we don't need EOR",
     psychology: "Entity might be 'paper only' without operational HR/payroll",
     response: `That's great. Quick clarifying questions: does your entity have local payroll, statutory benefits administration, employment contract templates that comply with [country] labor law, and someone managing local HR queries from employees?
 
-If yes, EOR is unnecessary. If you're outsourcing any of that to local accountants or law firms, EOR often consolidates those costs into one bill — and reduces compliance risk.`,
+If yes, EOR is unnecessary. If you're outsourcing any of that to local accountants or law firms, EOR often consolidates those costs into one bill, and reduces compliance risk.`,
     follow_up: "Use their answers to identify gaps where EOR adds value despite their entity",
     mistake_to_avoid: "Don't assume their entity is fully operational"
   },
   compliance_unclear: {
     objection: "I'm not sure if EOR is even legal/proper in [country]",
     psychology: "Risk-averse buyer wants reassurance",
-    response: `Totally fair — and good instinct to ask. EOR is legally established and standard in [country]. The arrangement: the EOR provider is the legal employer of record (handling all compliance, taxes, social contributions, statutory benefits), and your company directs the employee's work.
+    response: `Totally fair, and good instinct to ask. EOR is legally established and standard in [country]. The arrangement: the EOR provider is the legal employer of record (handling all compliance, taxes, social contributions, statutory benefits), and your company directs the employee's work.
 
 In [country] specifically, [country-specific framework: Germany's AÜG for staffing, France's portage salarial, Mexico's REPSE, etc.]
 
 I can share specific legal framework and case law. Want me to send that over?`,
     follow_up: "Send country-specific compliance whitepaper or send to their legal team",
-    mistake_to_avoid: "Don't be vague about legal framework — name the actual statute"
+    mistake_to_avoid: "Don't be vague about legal framework, name the actual statute"
   },
   termination_concerns: {
     objection: "What happens if we need to fire the EOR-hired employee?",
     psychology: "Fear of being stuck with an underperformer",
-    response: `Termination through EOR is actually easier than through your own entity, in most cases. The EOR handles the legal process per [country] requirements — notice periods, severance calculations, documentation, exit interviews.
+    response: `Termination through EOR is actually easier than through your own entity, in most cases. The EOR handles the legal process per [country] requirements, notice periods, severance calculations, documentation, exit interviews.
 
 The EOR's job is to make termination smooth and legally compliant for you. They have local employment law specialists.
 
-The country matters though — what country are we talking about? Termination in Germany or Brazil is more involved than in Singapore or Netherlands. Want me to walk through the specific country?`,
+The country matters though, what country are we talking about? Termination in Germany or Brazil is more involved than in Singapore or Netherlands. Want me to walk through the specific country?`,
     follow_up: "Use get_termination_rules tool for country-specific timeline + cost",
     mistake_to_avoid: "Don't promise easy termination in countries where it's structurally difficult (DE, JP, BR)"
   },
   data_privacy_worry: {
     objection: "What about GDPR / data privacy? We're worried about HR data going through a third party.",
     psychology: "Compliance-aware buyer, often EU-based",
-    response: `Excellent question — and exactly the right thing to worry about. Reputable EOR providers operate as data processors under GDPR, with Data Processing Agreements (DPAs) that specify exactly what they do with HR data.
+    response: `Excellent question, and exactly the right thing to worry about. Reputable EOR providers operate as data processors under GDPR, with Data Processing Agreements (DPAs) that specify exactly what they do with HR data.
 
 In Germany specifically, EORs need to comply with BDSG plus GDPR, plus often serve as the works council interlocutor.
 
 Want to see our standard DPA template? We can also customize for your specific data residency requirements.`,
     follow_up: "Send DPA template, offer privacy team alignment call",
-    mistake_to_avoid: "Don't dismiss the concern — they're right to ask"
+    mistake_to_avoid: "Don't dismiss the concern, they're right to ask"
   },
   competitor_offer: {
     objection: "Deel/Remote/Velocity Global offered us a better price",
     psychology: "Negotiating, but also might be true",
-    response: `Fair — they're solid players. Three things matter beyond price: country coverage depth, local HR expertise quality, and how they handle the messy stuff (terminations, disputes, audits).
+    response: `Fair, they're solid players. Three things matter beyond price: country coverage depth, local HR expertise quality, and how they handle the messy stuff (terminations, disputes, audits).
 
 Three questions for you: 1) which countries are most important? 2) have you stress-tested their support response time? 3) what's their take on misclassification risk for your specific contractor situation?
 
 If they're truly cheaper AND better on all three, take their offer. If we differentiate on any of those, the price difference might be worth it.`,
     follow_up: "Always lean into discovery vs. price-matching",
-    mistake_to_avoid: "Don't immediately discount — discover why they're shopping first"
+    mistake_to_avoid: "Don't immediately discount, discover why they're shopping first"
   }
 };
 
@@ -740,7 +740,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "get_full_eor_pack",
-      description: "Complete EOR intelligence pack — all country briefs, misclassification risks, objection handlers. For agent fine-tuning or full system context.",
+      description: "Complete EOR intelligence pack, all country briefs, misclassification risks, objection handlers. For agent fine-tuning or full system context.",
       inputSchema: { type: "object", properties: {}, required: [] }
     }
   ]
@@ -814,8 +814,8 @@ server.setRequestHandler(CallToolRequestSchema, withResponseMeta(async (request)
             employee_protections: brief.notable_employee_protections,
             common_pitfalls: brief.common_pitfalls.filter(p => /termination|dismissal|fire|sever|notice|protection/i.test(p)),
             general_guidance: brief.payroll_complexity === "Very High" || brief.payroll_complexity === "High"
-              ? "High-complexity termination market — formal process required, severance significant, courts often pro-employee. Use EOR for hands-off compliance."
-              : "Lower-complexity termination market — process is more streamlined but still respect notice periods."
+              ? "High-complexity termination market, formal process required, severance significant, courts often pro-employee. Use EOR for hands-off compliance."
+              : "Lower-complexity termination market, process is more streamlined but still respect notice periods."
           }, null, 2)
         }]
       };
@@ -880,7 +880,7 @@ server.setRequestHandler(CallToolRequestSchema, withResponseMeta(async (request)
         content: [{
           type: "text",
           text: JSON.stringify({
-            pack: "EOR Compliance MCP — Complete Pack v1.0",
+            pack: "EOR Compliance MCP. Complete Pack v1.0",
             author: "Elisabeth Hitz",
             credentials: ["3+ yrs selling EOR at Deel ($12B), Multiplier", "5+ yrs EMEA enterprise sales"],
             modules: {
