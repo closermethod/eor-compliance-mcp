@@ -521,8 +521,12 @@ function calcEorVsEntity(country: string, headcount: number, salaryUsd: number, 
   if (!Number.isFinite(headcount) || headcount < 1 || !Number.isFinite(salaryUsd) || salaryUsd <= 0) {
     return { error: "headcount (1 or more) and annual_salary_usd (above 0) are both required to run the estimate." };
   }
-  const flatFee = Number(flatFeeMonthUsd);
-  const useFlatFee = Number.isFinite(flatFee) && flatFee > 0;
+  const feeGiven = flatFeeMonthUsd !== undefined && flatFeeMonthUsd !== null;
+  const flatFee = typeof flatFeeMonthUsd === "number" ? flatFeeMonthUsd : NaN;
+  if (feeGiven && !(Number.isFinite(flatFee) && flatFee > 0)) {
+    return { error: "eor_fee_per_employee_month_usd must be a number above 0: the monthly fee per employee you were quoted. Leave it out to use the typical markup range for the country." };
+  }
+  const useFlatFee = feeGiven;
 
   // Parse markup percentage range — take midpoint
   const markupMatch = brief.typical_eor_markup.match(/(\d+)-(\d+)/);
@@ -548,7 +552,11 @@ function calcEorVsEntity(country: string, headcount: number, salaryUsd: number, 
   const eor3Year = eorAnnualCost * 3;
   const entity3Year = entitySetupMid + entityAnnualOngoing * 3;
 
-  const recommendation = headcount < breakeven
+  const fmt = (n: number) => `$${Math.round(n).toLocaleString()}`;
+  const feeRecommendation = eor3Year <= entity3Year
+    ? `EOR, on the fee you were quoted: about ${fmt(eor3Year)} over three years against about ${fmt(entity3Year)} for your own entity (setup plus a fixed ${fmt(entityAnnualOngoing)} a year of running costs).`
+    : `Entity, on the fee you were quoted: EOR comes to about ${fmt(eor3Year)} over three years against about ${fmt(entity3Year)} for your own entity (setup plus a fixed ${fmt(entityAnnualOngoing)} a year of running costs). The entity figure does not grow with headcount in this estimate, so check it against a local quote before deciding.`;
+  const recommendation = useFlatFee ? feeRecommendation : headcount < breakeven
     ? `EOR — at ${headcount} employees you're below the typical break-even of ~${breakeven} for ${brief.market}. Entity setup costs (~$${entitySetupMid.toLocaleString()}) and ongoing complexity outweigh the markup savings.`
     : headcount === breakeven
       ? `Borderline — at exactly ${breakeven} employees you're at the typical break-even. Stay on EOR if growth is uncertain. Switch to entity if you're committed to scaling 2x+ in the country.`
@@ -556,7 +564,7 @@ function calcEorVsEntity(country: string, headcount: number, salaryUsd: number, 
 
   return {
     country: brief.market,
-    inputs: { headcount, annual_salary_usd: salaryUsd },
+    inputs: useFlatFee ? { headcount, annual_salary_usd: salaryUsd, eor_fee_per_employee_month_usd: flatFee } : { headcount, annual_salary_usd: salaryUsd },
     eor: {
       annual_markup: useFlatFee ? `flat fee of $${flatFee.toLocaleString()} per employee per month (as quoted to you)` : `~${(markupPct * 100).toFixed(0)}% on payroll (midpoint of the typical range for this country)`,
       annual_cost_usd: Math.round(eorAnnualCost),
@@ -572,7 +580,7 @@ function calcEorVsEntity(country: string, headcount: number, salaryUsd: number, 
       pros: ["Lower long-term cost at scale", "Full control of HR, benefits, branding", "Local presence/credibility"],
       cons: [`Setup time: ${brief.entity_setup_time}`, "Ongoing compliance burden", "Cannot easily exit"]
     },
-    breakeven_estimate: `~${breakeven} employees`,
+    breakeven_estimate: useFlatFee ? `~${breakeven} employees is typical for this country on a percentage markup; with your quoted fee, compare the two three-year totals above` : `~${breakeven} employees`,
     recommendation,
     payroll_complexity: brief.payroll_complexity
   };
@@ -699,7 +707,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
           country: { type: "string", enum: Object.keys(COUNTRY_BRIEFS) },
           headcount: { type: "integer", minimum: 1 },
           annual_salary_usd: { type: "integer", minimum: 10000 },
-          eor_fee_per_employee_month_usd: { type: "number", minimum: 0, description: "Optional. The flat EOR fee per employee per month you were quoted. If given, it replaces the percentage markup in the estimate." }
+          eor_fee_per_employee_month_usd: { type: "number", exclusiveMinimum: 0, description: "Optional. The flat EOR fee per employee per month you were quoted. If given, it replaces the percentage markup in the estimate." }
         },
         required: ["country", "headcount", "annual_salary_usd"]
       }
