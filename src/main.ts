@@ -514,9 +514,15 @@ const MISCLASSIFICATION_RISK: Record<string, {
 // EOR vs ENTITY CALCULATOR
 // =====================================================
 
-function calcEorVsEntity(country: string, headcount: number, salaryUsd: number) {
+function calcEorVsEntity(country: string, headcount: number, salaryUsd: number, flatFeeMonthUsd?: number) {
   const brief = COUNTRY_BRIEFS[country];
   if (!brief) return { error: `Unknown country: ${country}` };
+  headcount = Number(headcount); salaryUsd = Number(salaryUsd);
+  if (!Number.isFinite(headcount) || headcount < 1 || !Number.isFinite(salaryUsd) || salaryUsd <= 0) {
+    return { error: "headcount (1 or more) and annual_salary_usd (above 0) are both required to run the estimate." };
+  }
+  const flatFee = Number(flatFeeMonthUsd);
+  const useFlatFee = Number.isFinite(flatFee) && flatFee > 0;
 
   // Parse markup percentage range — take midpoint
   const markupMatch = brief.typical_eor_markup.match(/(\d+)-(\d+)/);
@@ -535,7 +541,7 @@ function calcEorVsEntity(country: string, headcount: number, salaryUsd: number) 
   const breakeven = beMatch ? Math.round((parseInt(beMatch[1]) + parseInt(beMatch[2])) / 2) : 8;
 
   const annualPayroll = headcount * salaryUsd;
-  const eorAnnualCost = annualPayroll * markupPct;
+  const eorAnnualCost = useFlatFee ? flatFee * 12 * headcount : annualPayroll * markupPct;
   const entityAnnualOngoing = 24000; // ~$2K/mo accounting + legal + tax filings
   const entityYear1 = entitySetupMid + entityAnnualOngoing;
   const entityYear2Plus = entityAnnualOngoing;
@@ -552,7 +558,7 @@ function calcEorVsEntity(country: string, headcount: number, salaryUsd: number) 
     country: brief.market,
     inputs: { headcount, annual_salary_usd: salaryUsd },
     eor: {
-      annual_markup: `~${(markupPct * 100).toFixed(0)}% on payroll`,
+      annual_markup: useFlatFee ? `flat fee of $${flatFee.toLocaleString()} per employee per month (as quoted to you)` : `~${(markupPct * 100).toFixed(0)}% on payroll (midpoint of the typical range for this country)`,
       annual_cost_usd: Math.round(eorAnnualCost),
       cost_3yr_usd: Math.round(eor3Year),
       pros: ["Compliant from day 1", "No entity setup", "Easy exit if not scaling"],
@@ -686,20 +692,21 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "get_eor_vs_entity_calc",
-      description: "Live calculation of EOR vs setting up your own legal entity given headcount + salary. Returns 1-yr and 3-yr cost comparison, recommendation, break-even estimate, pros/cons.",
+      description: "Estimate of EOR vs setting up your own legal entity for a headcount and salary. Returns 1-yr and 3-yr cost comparison, recommendation, break-even estimate, pros/cons. Uses the country's typical markup range unless you pass the flat monthly fee you were quoted (eor_fee_per_employee_month_usd).",
       inputSchema: {
         type: "object",
         properties: {
           country: { type: "string", enum: Object.keys(COUNTRY_BRIEFS) },
           headcount: { type: "integer", minimum: 1 },
-          annual_salary_usd: { type: "integer", minimum: 10000 }
+          annual_salary_usd: { type: "integer", minimum: 10000 },
+          eor_fee_per_employee_month_usd: { type: "number", minimum: 0, description: "Optional. The flat EOR fee per employee per month you were quoted. If given, it replaces the percentage markup in the estimate." }
         },
         required: ["country", "headcount", "annual_salary_usd"]
       }
     },
     {
       name: "get_termination_rules",
-      description: "Country-specific termination rules including notice period, severance calculation, just-cause requirements, and procedural pitfalls.",
+      description: "Termination overview per country: legal framework, employee protections, the termination-related pitfalls, and general guidance on how formal the process is. Does not calculate notice periods or severance for a specific case.",
       inputSchema: { type: "object", properties: { country: { type: "string", enum: Object.keys(COUNTRY_BRIEFS) } }, required: ["country"] }
     },
     {
@@ -725,7 +732,36 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
   ]
 }));
 
-server.setRequestHandler(CallToolRequestSchema, async (request) => {
+
+const RESPONSE_META = {
+  server: "eor-compliance-mcp",
+  version: "1.0.0",
+  content_last_updated: "2026-05",
+  author: "Elisabeth Hitz",
+  homepage: "https://mcp.elisabethhitz.com",
+  github: "https://github.com/closermethod/eor-compliance-mcp",
+  caveat: "General guidance compiled from practitioner experience. Laws, costs, fees and timelines change and differ by case. Not legal, tax, immigration or employment advice. Check primary sources or local counsel before acting."
+} as const;
+
+// Every answer carries a _meta stamp (what the content is, when it was last updated, and its limits),
+// so an agent or a person reading one answer on its own can judge how far to rely on it.
+function withResponseMeta(handler: (request: any) => Promise<any>) {
+  return async (request: any) => {
+    const res = await handler(request);
+    try {
+      const item = res?.content?.[0];
+      if (item && item.type === "text") {
+        const obj = JSON.parse(item.text);
+        if (obj && typeof obj === "object" && !Array.isArray(obj) && !obj._meta && !obj.meta) {
+          item.text = JSON.stringify({ ...obj, _meta: RESPONSE_META }, null, 2);
+        }
+      }
+    } catch { /* non-JSON answers pass through unchanged */ }
+    return res;
+  };
+}
+
+server.setRequestHandler(CallToolRequestSchema, withResponseMeta(async (request) => {
   const { name, arguments: args } = request.params;
 
   switch (name) {
@@ -747,7 +783,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       const country = args?.country as string;
       const headcount = args?.headcount as number;
       const salaryUsd = args?.annual_salary_usd as number;
-      const result = calcEorVsEntity(country, headcount, salaryUsd);
+      const result = calcEorVsEntity(country, headcount, salaryUsd, args?.eor_fee_per_employee_month_usd as number | undefined);
       return { content: [{ type: "text", text: JSON.stringify({ module: "EOR vs Entity Calculator", ...result }, null, 2) }] };
     }
 
@@ -846,7 +882,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     default:
       throw new Error(`Unknown tool: ${name}`);
   }
-});
+}));
 
 async function main() {
   const transport = new StdioServerTransport();
