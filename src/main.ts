@@ -580,6 +580,12 @@ function calcEorVsEntity(country: string, headcount: number, salaryUsd: number, 
       pros: ["Lower long-term cost at scale", "Full control of HR, benefits, branding", "Local presence/credibility"],
       cons: [`Setup time: ${brief.entity_setup_time}`, "Ongoing compliance burden", "Cannot easily exit"]
     },
+    assumptions: [
+      useFlatFee ? "EOR cost uses the flat monthly fee you passed." : "EOR cost uses the midpoint of the typical markup range for this country, applied to payroll.",
+      `Entity setup uses the midpoint of the typical range for this country (about $${Math.round(entitySetupMid).toLocaleString()}).`,
+      `Entity running cost is a fixed $${entityAnnualOngoing.toLocaleString()} a year for accounting, legal and tax filings. It does not grow with headcount in this estimate, so the entity side is understated for larger teams.`,
+      "Salaries are the same on both sides and are left out of both totals."
+    ],
     breakeven_estimate: useFlatFee ? `~${breakeven} employees is typical for this country on a percentage markup; with your quoted fee, compare the two three-year totals above` : `~${breakeven} employees`,
     recommendation,
     payroll_complexity: brief.payroll_complexity
