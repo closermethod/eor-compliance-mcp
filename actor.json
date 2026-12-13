@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "eor-compliance-mcp",
-  "title": "EOR Compliance MCP — Global Hiring for AI Agents",
+  "title": "EOR Compliance MCP. Global Hiring for AI Agents",
   "description": "MCP server for AI agents handling EOR & global hiring conversations. 8 tools: country EOR briefs, misclassification risk analysis, EOR vs entity break-even calculator, termination rules, statutory benefits, work visa paths, objection handlers. Covers UK, IE, ES, DE, FR, NL, Nordics, Mexico, Brazil, India, Japan, Singapore. By Elisabeth Hitz - 3+ yrs EOR at Deel, Multiplier.",
   "version": "1.0.0",
   "buildTag": "latest",
